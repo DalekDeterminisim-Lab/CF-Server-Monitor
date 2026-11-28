@@ -992,10 +992,7 @@ export async function handleAdminAPI(request, env, sys, loadFullSettings = null,
             }
           }
         }
-        await env.DB.prepare(
-          'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value'
-        ).bind('appearance_options', JSON.stringify(appearanceOptions)).run();
-        clearAppearanceSettingsCache();
+        await saveAppearanceOptions(env.DB, appearanceOptions);
       }
 
       const siteOptions = {};
